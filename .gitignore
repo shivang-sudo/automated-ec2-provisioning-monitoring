@@ -1,0 +1,20 @@
+# Terraform directories
+.terraform/
+
+# Terraform state files
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+# Sensitive variables
+*.tfvars
+
+# Terraform plan files
+tfplan
+*.tfplan
+
+# Crash logs
+crash.log
+
+# macOS files
+.DS_Store
