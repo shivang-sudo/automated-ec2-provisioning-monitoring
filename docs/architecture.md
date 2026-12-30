@@ -10,6 +10,30 @@ This project uses Terraform to provision and manage AWS infrastructure through r
 - **EC2:** Provisions an Ubuntu 24.04 instance with IAM permissions and automated startup configuration.
 - **Monitoring:** Creates CloudWatch alarms, a monitoring dashboard, and an SNS notification topic.
 
+### Architecture Diagram
+
+```mermaid
+flowchart TD
+    User[User] --> TF[Terraform]
+    TF --> Network[Networking Module]
+    TF --> Compute[EC2 Module]
+    TF --> Monitoring[Monitoring Module]
+
+    Network --> VPC[VPC and Public Subnet]
+    Compute --> EC2[Ubuntu EC2 Instance]
+    VPC -->|hosts| EC2
+    EC2 --> Agent[CloudWatch Agent]
+
+    Agent --> CW[Amazon CloudWatch]
+    EC2 --> CW
+    Monitoring --> CW
+
+    CW --> Dashboard[CloudWatch Dashboard]
+    CW --> Alarms[CloudWatch Alarms]
+    Alarms --> SNS[Amazon SNS]
+    SNS --> Email[Email Notifications]
+```
+
 ## 2. Network Architecture
 
 - VPC CIDR: `10.0.0.0/16`
@@ -19,6 +43,7 @@ This project uses Terraform to provision and manage AWS infrastructure through r
 - The route table directs outbound traffic through the Internet Gateway.
 - Public IP assignment is enabled for instances launched in the public subnet.
 - The Security Group permits inbound HTTP traffic on port 80.
+- The Security Group allows outbound traffic, used for package installation, Systems Manager and CloudWatch.
 - SSH inbound access is not enabled.
 
 ## 3. Compute Architecture
@@ -50,11 +75,13 @@ No manual SSH configuration is required.
 
 CloudWatch monitors CPU utilization, instance status checks, disk utilization, memory utilization, and network traffic.
 
-| Alarm | Condition |
-|---|---|
-| CPU utilization | Above 70% |
-| Instance status check failure | Above 0 |
-| Disk utilization | Above 80% |
+| Alarm | Metric (namespace) | Condition | Evaluation |
+|---|---|---|---|
+| High CPU | `CPUUtilization` (AWS/EC2) | Above 70% | 2 of 2 periods, 5 min each |
+| Status check | `StatusCheckFailed_Instance` (AWS/EC2) | Above 0 | 2 of 2 periods, 1 min each |
+| High disk | `disk_used_percent` (CWAgent) | Above 80% | 2 of 2 periods, 5 min each |
+
+Missing data is treated as not breaching. Memory is collected and shown on the dashboard but has no alarm.
 
 Amazon SNS sends email notifications for alarm state changes. The email subscription must be confirmed first.
 
