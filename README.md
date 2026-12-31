@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/shivang-sudo/automated-ec2-monitoring">
+  <a href="https://github.com/shivang-sudo/automated-ec2-provisioning-monitoring">
     <img src="https://img.shields.io/badge/Project-Terraform%20%7C%20AWS-7B42BC?style=for-the-badge&logo=terraform&logoColor=white" alt="Terraform and AWS project" />
   </a>
   <img src="https://img.shields.io/badge/AWS-us--east--2-orange?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS region" />
@@ -122,7 +122,7 @@ Amazon SNS sends email notifications for alarm state changes. The email subscrip
 ## 📁 Project structure
 
 ```text
-automated-ec2-monitoring/
+automated-ec2-provisioning-monitoring/
 ├── docs/
 │   ├── architecture.md
 │   └── runbook.md
@@ -199,8 +199,8 @@ Evidence captured during deployment, monitoring, validation, and cleanup:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/shivang-sudo/automated-ec2-monitoring.git
-cd automated-ec2-monitoring
+git clone https://github.com/shivang-sudo/automated-ec2-provisioning-monitoring.git
+cd automated-ec2-provisioning-monitoring
 ```
 
 ### 2. Configure AWS CLI
