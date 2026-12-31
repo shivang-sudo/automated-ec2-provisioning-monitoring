@@ -18,8 +18,26 @@ The goal is to make infrastructure repeatable, reduce manual server configuratio
 
 ---
 
+## 📸 Demo
+
+<table>
+  <tr>
+    <th>Live web page</th>
+    <th>CloudWatch dashboard</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="screenshots/07-ec2-nginx-webpage.png" alt="Nginx welcome page on EC2" /></td>
+    <td width="50%"><img src="screenshots/08-cloudwatch-dashboard-overview.png" alt="CloudWatch dashboard" /></td>
+  </tr>
+</table>
+
+> ✅ **17 resources** provisioned with Terraform · 📊 **4** dashboard widgets · 🚨 **3** alarms · 🧹 destroyed after testing
+
+---
+
 ## Table of contents
 
+- [Demo](#-demo)
 - [Project highlights](#-project-highlights)
 - [Architecture](#-architecture)
 - [Technology stack](#-technology-stack)
@@ -32,6 +50,7 @@ The goal is to make infrastructure repeatable, reduce manual server configuratio
 - [Verification](#-verification)
 - [Security and cost notes](#-security-and-cost-notes)
 - [Cleanup](#-cleanup)
+- [Future improvements](#-future-improvements)
 - [Documentation](#-documentation)
 - [Author](#-author)
 
@@ -61,6 +80,7 @@ flowchart TD
 
     Network --> VPC[VPC and Public Subnet]
     Compute --> EC2[Ubuntu EC2 Instance]
+    VPC -->|hosts| EC2
     EC2 --> Agent[CloudWatch Agent]
 
     Agent --> CW[Amazon CloudWatch]
@@ -152,6 +172,8 @@ Evidence captured during deployment, monitoring, validation, and cleanup:
 
 <details>
 <summary><strong>EC2 deployment and application</strong></summary>
+
+![Terraform apply success](screenshots/03-terraform-apply-success.png)
 
 ![EC2 Nginx welcome page](screenshots/07-ec2-nginx-webpage.png)
 
@@ -282,6 +304,13 @@ terraform destroy
 Review the proposed destruction and confirm when ready. Then verify in the AWS Console that the resources have been removed.
 
 **Recorded project outcome:** Terraform destroy completed successfully, all 17 Terraform-managed resources were destroyed, and AWS resource cleanup checks were performed.
+
+## 🔭 Future improvements
+
+- Add an Application Load Balancer and Auto Scaling Group across multiple Availability Zones.
+- Collect Nginx and system logs in CloudWatch Logs.
+- Add CI/CD checks for Terraform formatting, validation and plan review.
+- Use a remote Terraform backend with state locking.
 
 ## 📚 Documentation
 
